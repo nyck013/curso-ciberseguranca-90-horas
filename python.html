@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Python para cibersegurança · Do zero à prática profissional</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1520;--panel:#111f2e;--panel2:#172c3b;--line:#2d4658;--text:#edf7fa;--muted:#bfd1d8;--accent:#74eacc;--link:#b7e2ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:5rem}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}a{color:var(--link);text-underline-offset:.22em}a:hover{color:var(--accent)}button,input,summary{font:inherit}button{cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.top{position:sticky;top:0;z-index:3;border-bottom:1px solid var(--line);background:#0b1520fa}.top nav{max-width:1100px;margin:auto;padding:.69rem 1rem;display:flex;flex-wrap:wrap;gap:.28rem 1rem;align-items:center;font-size:.87rem}.top a{text-decoration:none}.top nav strong{margin-right:auto}
+main{max-width:1100px;margin:auto;padding:1.1rem 1rem 3rem}.hero{border:1px solid #3c6a6b;border-radius:22px;padding:clamp(1.1rem,4vw,2.7rem);background:radial-gradient(ellipse at right top,#235050,#142530 69%);display:grid;grid-template-columns:1.3fr 1fr;gap:1.4rem;align-items:center}.label{color:var(--accent);font-size:.75rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.13}h1{font-size:clamp(2.5rem,6vw,5rem);margin:.38rem 0 .62rem}h2{font-size:clamp(1.35rem,3vw,2.05rem);margin:.22rem 0 .42rem}h3{font-size:1rem;margin:.55rem 0 .25rem}p{margin:.35rem 0 .7rem;color:var(--muted)}
+.hero a.cta,button{display:inline-block;border:1px solid var(--accent);border-radius:8px;background:var(--accent);color:#0b2b27;font-weight:750;text-decoration:none;padding:.47rem .68rem}.hero a.cta:hover,button:hover{background:#a3ffe8}.hero-map{display:grid;gap:.45rem}.hero-map a{border:1px solid #456674;border-radius:8px;padding:.38rem .6rem;background:#112735;text-decoration:none;font-size:.88rem}
+.meter{display:flex;align-items:center;gap:.7rem;font-size:.86rem;color:var(--muted);padding:.7rem .1rem}progress{accent-color:var(--accent);width:min(140px,34vw)}
+.block{margin:.85rem 0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}.block header,.lesson-body{padding:.8rem 1rem}.block header p{margin-bottom:0}.lesson{border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700;color:var(--text)}.lesson>summary{padding:.63rem 1rem}.lesson>summary span{margin-right:.55rem;font-size:.8rem;color:var(--accent)}.lesson>summary:hover{background:var(--panel2)}
+.snippet{margin:.7rem 0;padding:.68rem .75rem;background:#0a151e;border:1px solid var(--line);border-radius:9px}.snippet figcaption{color:var(--accent);font-size:.84rem;font-weight:700}.snippet pre{overflow:auto;margin:.26rem 0 0;white-space:pre}.snippet code,code{font-family:ui-monospace,Consolas,monospace;color:#d0f8eb;font-size:.89em}.snippet code{font-size:.875rem}
+.practice,.demo,.notice{background:var(--panel2);border-radius:7px;padding:.65rem .72rem;margin:.65rem 0}.practice h3{color:var(--accent)}.practice details{border-top:1px solid var(--line);padding-top:.36rem}.practice summary{font-size:.87rem}.practice details p{margin-bottom:0}.lesson-body footer{display:flex;justify-content:space-between;gap:.45rem;flex-wrap:wrap;font-size:.9rem;margin-top:.7rem}.lesson-body input[type=checkbox]{accent-color:var(--accent)}.video{font-size:.9rem}
+.demo label{display:block;font-weight:700;margin-bottom:.32rem}.demo-row{display:flex;gap:.24rem;align-items:center;flex-wrap:wrap}.demo input{background:#0a151e;border:1px solid var(--line);color:var(--text);border-radius:7px;padding:.35rem;max-width:42vw}.demo button{margin-left:.5rem}.demo small{color:var(--muted)}.demo [role=status]{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent)}
+.reference{padding:.75rem 1rem}.reference header{padding:.2rem 0 .65rem}.reference details{border-top:1px solid var(--line);padding:.52rem .1rem}.reference ul,.reference ol{margin:.38rem 0 .45rem;padding-left:1.3rem}.reference li{margin-bottom:.28rem}.table-scroll{overflow:auto}.reference table{width:100%;border-collapse:collapse;font-size:.88rem;margin:.55rem 0}.reference th,.reference td{padding:.36rem .45rem;border:1px solid var(--line);text-align:left}.reference caption{text-align:left;color:var(--muted);font-size:.86rem}
+@media(max-width:700px){.hero{grid-template-columns:1fr;gap:.7rem}.top nav{gap:.3rem .7rem}.top nav strong{margin-right:0}.hero-map{grid-template-columns:1fr 1fr}.lesson>summary,.lesson-body{padding-left:.72rem;padding-right:.72rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="top"><nav aria-label="Navegação"><strong>Python para cibersegurança</strong><a href="#aula-1">Começar</a><a href="#entrega">Projeto</a><a href="#referencia">Referência</a><a href="visual.html">Curso de segurança</a></nav></header>
+<main>
+<section class="hero"><div><span class="label">Módulo 01</span><h1>Python do zero</h1><p>Da primeira linha ao relatório de segurança. Em cada aula, leia o exemplo, adivinhe a saída, execute e explique o que mudou.</p><a class="cta" href="#aula-1">Escrever minha primeira linha</a></div><div class="hero-map" aria-label="Etapas"><a href="#etapa-1">1. Primeiras linhas</a><a href="#etapa-2">2. Da pergunta à decisão</a><a href="#etapa-3">3. Organize seus dados</a><a href="#etapa-4">4. Arquivos e erros</a><a href="#etapa-5">5. Código que outra pessoa consegue usar</a><a href="#etapa-6">6. Automação e revisão defensiva</a><a href="#etapa-7">7. Práticas de projeto</a></div></section>
+<div class="meter"><progress aria-label="Aulas concluídas" max="28" value="0"></progress><span id="course-percent">0 de 28 aulas concluídas</span></div>
+<section class="block" id="etapa-1"><header><span class="label">Etapa 1</span><h2>Primeiras linhas</h2><p>Escreva, execute e veja o resultado.</p></header>
+<details class="lesson" id="aula-1" open><summary><span>Aula 01</span><strong>Sua primeira instrução</strong></summary>
+<div class="lesson-body"><p>Código é uma instrução que o computador interpreta. Aqui você vai mandar mostrar uma mensagem.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-1">print(&quot;Oi&quot;)</code></pre></figure>
+<h3>Leia o código</h3><p><code>print</code> pede para mostrar algo. Os parênteses envolvem o que vai ser mostrado. As aspas dizem que Oi é texto.</p><form id="first-demo" class="demo"><label for="message">Mude apenas o texto entre aspas.</label><div class="demo-row"><code>print("</code><input id="message" value="Oi" autocomplete="off" maxlength="100"><code>")</code><button type="submit">Mostrar resultado</button></div><p id="demo-output" role="status">O resultado aparece aqui.</p><small>Prévia de uma chamada simples a print. Depois, rode o programa no Python da aula 2.</small></form>
+<div class="practice"><h3>Pratique</h3><p>Troque somente Oi por Olá, mundo e tente prever a resposta.</p><details><summary>Conferir o resultado</summary><p>A saída passa a ser Olá, mundo. Aspas e parênteses ficam no código.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="1"> Marcar como concluída</label><a href="#aula-2">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-2"><summary><span>Aula 02</span><strong>Onde escrever e onde rodar</strong></summary>
+<div class="lesson-body"><p>O arquivo é onde você escreve. O terminal é onde você pede que o programa seja executado.</p><figure class="snippet"><figcaption>Terminal do Ubuntu ou Kali</figcaption><pre><code id="codigo-2">python3 --version
+nano ola.py
+python3 ola.py</code></pre></figure>
+<h3>Leia o código</h3><p>Este cartão mostra comandos do Ubuntu ou Kali. A primeira linha confere o Python. A segunda abre o editor. Escreva print(&quot;Oi&quot;) no arquivo, salve com Ctrl+O, Enter e saia com Ctrl+X. A terceira executa o arquivo.</p><p class="notice">Os exemplos são para Python 3.10 ou superior. No terminal do Ubuntu, use uma linha por vez. Salve os demais exemplos como arquivos com final <code>.py</code>. Se preferir um editor visual, abra nele uma pasta de estudo e rode o arquivo pelo terminal que estiver nessa pasta.</p>
+<div class="practice"><h3>Pratique</h3><p>Crie ola.py e faça ele mostrar uma frase.</p><details><summary>Conferir o resultado</summary><p>Se a saída for sua frase, o terminal encontrou o arquivo e o Python executou o programa.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="2"> Marcar como concluída</label><a href="#aula-3">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-3"><summary><span>Aula 03</span><strong>Variável e atribuição</strong></summary>
+<div class="lesson-body"><p>Uma variável é um nome ligado a um valor. Leia uma atribuição começando pelo lado direito.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-3">nome = &quot;Ana&quot;
+print(nome)</code></pre></figure>
+<h3>Leia o código</h3><p>As aspas tornam Ana um texto. O sinal = associa esse valor ao nome nome. A segunda linha consulta o valor guardado.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque Ana por Bia. Depois mude o segundo comando para print(&quot;nome&quot;).</p><details><summary>Conferir o resultado</summary><p>Primeiro aparece Bia. Com aspas em nome aparece a palavra nome.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=hdDHg1p3YVc" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Tipos e saída em Python · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="3"> Marcar como concluída</label><a href="#aula-4">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-4"><summary><span>Aula 04</span><strong>Tipos e contas</strong></summary>
+<div class="lesson-body"><p>Texto, número e verdadeiro ou falso são tipos de valor. O tipo muda o que uma operação consegue fazer.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-4">quantidade = 2
+preco = 5.5
+ativo = True
+print(quantidade * preco)
+print(type(ativo).__name__)</code></pre></figure>
+<h3>Leia o código</h3><p>2 é inteiro, 5.5 é decimal e True é booleano. O asterisco multiplica. type identifica o tipo. __name__ fornece o nome desse tipo.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque a quantidade para 3. Preveja a primeira e a segunda linha.</p><details><summary>Conferir o resultado</summary><p>A primeira linha mostra 16.5. A segunda continua mostrando bool.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="4"> Marcar como concluída</label><a href="#aula-5">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-2"><header><span class="label">Etapa 2</span><h2>Da pergunta à decisão</h2><p>Aprenda a receber, comparar e repetir.</p></header>
+<details class="lesson" id="aula-5"><summary><span>Aula 05</span><strong>Leia uma resposta com input</strong></summary>
+<div class="lesson-body"><p>input faz uma pergunta e entrega a resposta digitada como texto.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-5">nome = input(&quot;Seu nome: &quot;)
+print(&quot;Olá,&quot;, nome)</code></pre></figure>
+<h3>Leia o código</h3><p>A primeira linha pergunta e guarda a resposta. Na segunda, a vírgula passa duas coisas para print, que as separa por um espaço.</p>
+<div class="practice"><h3>Pratique</h3><p>Digita Ana ao executar. Depois tente um nome de duas palavras.</p><details><summary>Conferir o resultado</summary><p>Aparece Olá, Ana. Se o nome tem duas palavras, o texto digitado é mantido.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="5"> Marcar como concluída</label><a href="#aula-6">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-6"><summary><span>Aula 06</span><strong>Converta texto em número</strong></summary>
+<div class="lesson-body"><p>Um 3 com aspas é texto. Para operar como número, você pode converter o valor com int.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-6">resposta = &quot;3&quot;
+quantidade = int(resposta)
+print(quantidade + 1)</code></pre></figure>
+<h3>Leia o código</h3><p>A primeira linha guarda texto. A segunda converte para inteiro. A última soma 1.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque o texto para &quot;8&quot; e preveja a saída. Depois tente &quot;oito&quot; e observe o nome do erro.</p><details><summary>Conferir o resultado</summary><p>Com &quot;8&quot;, aparece 9. Com &quot;oito&quot;, int mostra ValueError.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="6"> Marcar como concluída</label><a href="#aula-7">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-7"><summary><span>Aula 07</span><strong>if, else e comparação</strong></summary>
+<div class="lesson-body"><p>Uma condição é uma pergunta que dá verdadeiro ou falso. Um bloco recuado pertence à linha que o abriu.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-7">tentativas = 3
+if tentativas &gt;= 3:
+    print(&quot;Atenção&quot;)
+else:
+    print(&quot;Continue&quot;)</code></pre></figure>
+<h3>Leia o código</h3><p>&gt;= lê-se maior ou igual. Os dois-pontos abrem o bloco. O recuo indica quais instruções pertencem a cada caminho.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque o valor para 2 e então para 4. Explique qual bloco roda.</p><details><summary>Conferir o resultado</summary><p>2 mostra Continue. 4 mostra Atenção.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="7"> Marcar como concluída</label><a href="#aula-8">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-8"><summary><span>Aula 08</span><strong>for e while</strong></summary>
+<div class="lesson-body"><p>Use for para percorrer valores. Use while quando a repetição depende de uma condição que precisa ser atualizada.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-8">for rodada in range(1, 3):
+    print(&quot;Rodada&quot;, rodada)
+
+restam = 2
+while restam &gt; 0:
+    print(&quot;Restam&quot;, restam)
+    restam -= 1</code></pre></figure>
+<h3>Leia o código</h3><p>range(1, 3) gera 1 e 2. No while, -= 1 tira um da contagem em cada repetição, então a condição termina.</p>
+<div class="practice"><h3>Pratique</h3><p>Faça o for mostrar também Rodada 3.</p><details><summary>Conferir o resultado</summary><p>Troque o limite do range de 3 para 4. O fim não entra no intervalo.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=cL4YDtFnCt4" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Repetição com for · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="8"> Marcar como concluída</label><a href="#aula-9">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-3"><header><span class="label">Etapa 3</span><h2>Organize seus dados</h2><p>Use coleções e funções antes de criar programas maiores.</p></header>
+<details class="lesson" id="aula-9"><summary><span>Aula 09</span><strong>Listas e posições</strong></summary>
+<div class="lesson-body"><p>Uma lista guarda uma sequência de itens. A primeira posição tem índice zero.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-9">eventos = [&quot;OK&quot;, &quot;ERRO&quot;]
+eventos.append(&quot;OK&quot;)
+print(eventos[0])
+print(len(eventos))</code></pre></figure>
+<h3>Leia o código</h3><p>Os colchetes criam a lista e também servem para ler uma posição. append adiciona um item. len conta quantos itens existem.</p>
+<div class="practice"><h3>Pratique</h3><p>Abra a posição 1 e tente prever seu conteúdo.</p><details><summary>Conferir o resultado</summary><p>A posição 1 guarda ERRO. A lista tem três itens.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=N1hTsbW50eM" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Listas · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="9"> Marcar como concluída</label><a href="#aula-10">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-10"><summary><span>Aula 10</span><strong>Dicionário, tupla e conjunto</strong></summary>
+<div class="lesson-body"><p>Cada coleção resolve uma tarefa. O dicionário liga uma chave a um valor. A tupla agrupa posições. O conjunto mantém valores sem duplicatas.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-10">evento = {&quot;tipo&quot;: &quot;login&quot;, &quot;status&quot;: &quot;ERRO&quot;}
+periodo = (8, 17)
+tipos = {&quot;login&quot;, &quot;login&quot;, &quot;logout&quot;}
+print(evento[&quot;status&quot;], periodo[0], len(tipos))</code></pre></figure>
+<h3>Leia o código</h3><p>Busque status pela chave. Em periodo[0], leia o primeiro item. len(tipos) dá 2 porque login repetido só conta uma vez.</p>
+<div class="practice"><h3>Pratique</h3><p>Adicione &quot;cadastro&quot; ao conjunto e diga a nova contagem.</p><details><summary>Conferir o resultado</summary><p>O conjunto passa a ter três valores distintos.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="10"> Marcar como concluída</label><a href="#aula-11">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-11"><summary><span>Aula 11</span><strong>Crie uma função com def</strong></summary>
+<div class="lesson-body"><p>Uma função reúne um trabalho com nome. Você pode usá-la em pontos diferentes do programa.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-11">def dobro(valor):
+    return valor * 2
+
+resultado = dobro(5)
+print(resultado)</code></pre></figure>
+<h3>Leia o código</h3><p>def define a função. valor recebe o número fornecido na chamada. return devolve o resultado para quem chamou.</p>
+<div class="practice"><h3>Pratique</h3><p>Crie uma função triplo e use o valor 4.</p><details><summary>Conferir o resultado</summary><p>Use return valor * 3. A saída esperada é 12.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=ezfr9d7wd_k" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Funções · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="11"> Marcar como concluída</label><a href="#aula-12">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-12"><summary><span>Aula 12</span><strong>Métodos de texto e filtros</strong></summary>
+<div class="lesson-body"><p>Um método é uma operação ligada a um valor. Você pode pedir ao próprio texto que remova os espaços ou confira seu começo.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-12">linha = &quot;  ERRO login  &quot;
+limpa = linha.strip()
+print(limpa.startswith(&quot;ERRO&quot;))
+print(limpa.split())</code></pre></figure>
+<h3>Leia o código</h3><p>strip remove espaços das bordas. startswith retorna verdadeiro ou falso. split separa palavras e produz uma lista.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque ERRO por OK. Observe quais resultados mudam.</p><details><summary>Conferir o resultado</summary><p>A primeira saída muda para False. A segunda vira [&#39;OK&#39;, &#39;login&#39;].</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="12"> Marcar como concluída</label><a href="#aula-13">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-4"><header><span class="label">Etapa 4</span><h2>Arquivos e erros</h2><p>Transforme registros em informações que você consegue verificar.</p></header>
+<details class="lesson" id="aula-13"><summary><span>Aula 13</span><strong>Crie e leia um arquivo local</strong></summary>
+<div class="lesson-body"><p>Um arquivo continua existindo depois que seu programa termina. Path ajuda a trabalhar com caminhos.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-13">from pathlib import Path
+
+arquivo = Path(&quot;treino-python.log&quot;)
+arquivo.write_text(&quot;OK login\nERRO login\n&quot;, encoding=&quot;utf-8&quot;)
+print(arquivo.read_text(encoding=&quot;utf-8&quot;), end=&quot;&quot;)</code></pre></figure>
+<h3>Leia o código</h3><p>import traz Path. write_text grava no arquivo de treino e substitui o conteúdo anterior. read_text lê. O parâmetro end vazio evita outra quebra no fim da impressão.</p>
+<div class="practice"><h3>Pratique</h3><p>Adicione ERRO logout na terceira linha do texto gravado. Use somente o arquivo de treino.</p><details><summary>Conferir o resultado</summary><p>A saída passa a ter três linhas, sendo duas iniciadas por ERRO.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="13"> Marcar como concluída</label><a href="#aula-14">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-14"><summary><span>Aula 14</span><strong>Leia com with e conte falhas</strong></summary>
+<div class="lesson-body"><p>with fecha o arquivo quando o bloco termina. Uma contagem só deve somar as linhas que atendem à regra que você definiu.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-14">total = 0
+with open(&quot;treino-python.log&quot;, encoding=&quot;utf-8&quot;) as arquivo:
+    for linha in arquivo:
+        if linha.startswith(&quot;ERRO &quot;):
+            total += 1
+print(total)</code></pre></figure>
+<h3>Leia o código</h3><p>open abre o arquivo em modo de leitura. O for percorre suas linhas. O if exige o prefixo ERRO seguido de espaço. += 1 soma ao contador.</p><p class="notice">Rode esta aula na mesma pasta do arquivo <code>treino-python.log</code> criado na aula 13.</p>
+<div class="practice"><h3>Pratique</h3><p>Rode depois da aula anterior. Compare a contagem antes e depois de incluir ERRO logout.</p><details><summary>Conferir o resultado</summary><p>O exemplo original dá 1. Com a linha adicional, dá 2.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="14"> Marcar como concluída</label><a href="#aula-15">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-15"><summary><span>Aula 15</span><strong>Trate exceções</strong></summary>
+<div class="lesson-body"><p>Uma exceção diz que uma operação não terminou da forma esperada. Trate o erro que você sabe explicar.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-15">texto = &quot;oito&quot;
+try:
+    numero = int(texto)
+except ValueError:
+    print(&quot;Digite um número inteiro.&quot;)
+else:
+    print(numero)</code></pre></figure>
+<h3>Leia o código</h3><p>try tenta a conversão. except ValueError cobre um texto incompatível com int. else roda quando a conversão termina sem esse erro.</p>
+<div class="practice"><h3>Pratique</h3><p>Compare com texto = &quot;8&quot;. Qual bloco roda em cada caso?</p><details><summary>Conferir o resultado</summary><p>&quot;oito&quot; mostra a mensagem de erro. &quot;8&quot; mostra o número 8.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=xz2B3bfNjEk" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Erros e exceções · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="15"> Marcar como concluída</label><a href="#aula-16">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-16"><summary><span>Aula 16</span><strong>Leia JSON sem adivinhar a estrutura</strong></summary>
+<div class="lesson-body"><p>JSON é um formato de dados. Depois de decodificado, um objeto JSON costuma virar um dicionário Python.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-16">import json
+
+texto = &#39;{&quot;tipo&quot;: &quot;login&quot;, &quot;status&quot;: &quot;ERRO&quot;}&#39;
+evento = json.loads(texto)
+print(evento.get(&quot;status&quot;, &quot;desconhecido&quot;))</code></pre></figure>
+<h3>Leia o código</h3><p>loads lê o JSON em uma string. get procura a chave e devolve o segundo valor se ela não existir.</p>
+<div class="practice"><h3>Pratique</h3><p>Retire a chave status e observe o resultado.</p><details><summary>Conferir o resultado</summary><p>O resultado passa a ser desconhecido.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="16"> Marcar como concluída</label><a href="#aula-17">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-5"><header><span class="label">Etapa 5</span><h2>Código que outra pessoa consegue usar</h2><p>Organize o projeto, teste a regra e registre o resultado.</p></header>
+<details class="lesson" id="aula-17"><summary><span>Aula 17</span><strong>Módulos, execução e ambiente virtual</strong></summary>
+<div class="lesson-body"><p>Um módulo agrupa código reutilizável. Um ambiente virtual separa as dependências de um projeto.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-17">from collections import Counter
+
+def main():
+    eventos = [&quot;ERRO&quot;, &quot;OK&quot;, &quot;ERRO&quot;]
+    print(Counter(eventos)[&quot;ERRO&quot;])
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre></figure>
+<h3>Leia o código</h3><p>Counter conta itens. A comparação com &quot;__main__&quot; roda a função principal quando este arquivo é executado diretamente. Veja no apoio como criar .venv.</p><p class="notice">Para criar um ambiente virtual no Ubuntu, use <code>python3 -m venv .venv</code> na pasta do projeto. Use <code>.venv/bin/python</code> para executar dentro dele. Os exemplos deste módulo usam a biblioteca padrão.</p>
+<div class="practice"><h3>Pratique</h3><p>Adicione mais um OK e diga o que muda na saída.</p><details><summary>Conferir o resultado</summary><p>A saída continua 2 porque só consultamos o contador de ERRO.</p></details></div>
+<p class="video"><a href="https://www.youtube.com/watch?v=s3r8_Aug4y8" target="_blank" rel="noopener noreferrer">Vídeo de apoio. Módulos e pacotes · Curso em Vídeo ↗</a></p>
+<footer><label><input type="checkbox" data-lesson="17"> Marcar como concluída</label><a href="#aula-18">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-18"><summary><span>Aula 18</span><strong>Tipos nas funções e testes</strong></summary>
+<div class="lesson-body"><p>Anotações mostram a entrada e a saída esperadas. Testes verificam o comportamento com exemplos.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-18">import unittest
+
+def contar_erros(eventos: list[str]) -&gt; int:
+    return eventos.count(&quot;ERRO&quot;)
+
+class TesteEventos(unittest.TestCase):
+    def test_contagem(self):
+        self.assertEqual(contar_erros([&quot;ERRO&quot;, &quot;OK&quot;]), 1)
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre></figure>
+<h3>Leia o código</h3><p>list[str] descreve uma lista de textos. -&gt; int descreve a saída. assertEqual compara o valor obtido com o esperado. A função ainda é executada em tempo normal.</p>
+<div class="practice"><h3>Pratique</h3><p>Acrescente um teste com lista vazia e resultado zero.</p><details><summary>Conferir o resultado</summary><p>Use self.assertEqual(contar_erros([]), 0) dentro de um método de teste.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="18"> Marcar como concluída</label><a href="#aula-19">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-19"><summary><span>Aula 19</span><strong>Classes e dataclasses</strong></summary>
+<div class="lesson-body"><p>Use uma classe para guardar dados que pertencem ao mesmo conceito. dataclass gera partes repetitivas, como o inicializador.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-19">from dataclasses import dataclass
+
+@dataclass
+class Evento:
+    tipo: str
+    status: str
+
+evento = Evento(&quot;login&quot;, &quot;ERRO&quot;)
+print(evento.status)</code></pre></figure>
+<h3>Leia o código</h3><p>@dataclass aplica uma transformação à classe. tipo e status viram campos. evento.status lê apenas o campo status desse registro.</p>
+<div class="practice"><h3>Pratique</h3><p>Crie um segundo Evento com status OK e imprima seu status.</p><details><summary>Conferir o resultado</summary><p>Crie Evento(&quot;logout&quot;, &quot;OK&quot;). A saída é OK.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="19"> Marcar como concluída</label><a href="#aula-20">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-20"><summary><span>Aula 20</span><strong>Depure e registre com logging</strong></summary>
+<div class="lesson-body"><p>Depurar é acompanhar o programa para entender seu comportamento. Um log registra informações que podem ajudar nessa investigação.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-20">import logging
+
+logging.basicConfig(level=logging.INFO, format=&quot;%(levelname)s: %(message)s&quot;)
+total = 2
+logging.info(&quot;Registros de erro: %s&quot;, total)</code></pre></figure>
+<h3>Leia o código</h3><p>basicConfig define nível e formato. logging.info registra uma informação. %s recebe o valor fornecido como argumento sem concatenar o texto antes.</p>
+<div class="practice"><h3>Pratique</h3><p>Descreva um dado que vale registrar e um que deve ficar fora do log.</p><details><summary>Conferir o resultado</summary><p>Pode registrar a quantidade de erros. Senhas e tokens completos ficam fora.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="20"> Marcar como concluída</label><a href="#aula-21">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-6"><header><span class="label">Etapa 6</span><h2>Automação e revisão defensiva</h2><p>Pratique com arquivos próprios, dados fictícios e uma rota local conhecida.</p></header>
+<details class="lesson" id="aula-21"><summary><span>Aula 21</span><strong>Relatório a partir de CSV</strong></summary>
+<div class="lesson-body"><p>CSV é uma tabela em texto. DictReader devolve uma linha por vez como dicionário a partir dos cabeçalhos.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-21">import csv
+
+linhas = [&quot;tipo,status&quot;, &quot;login,ERRO&quot;, &quot;logout,OK&quot;]
+eventos = list(csv.DictReader(linhas))
+erros = sum(1 for evento in eventos if evento[&quot;status&quot;] == &quot;ERRO&quot;)
+print(erros)</code></pre></figure>
+<h3>Leia o código</h3><p>DictReader usa tipo e status como chaves. sum soma 1 para cada linha que tem status ERRO. A saída é 1.</p>
+<div class="practice"><h3>Pratique</h3><p>Adicione outra linha com status ERRO. Depois adicione uma com status OK.</p><details><summary>Conferir o resultado</summary><p>Com ERRO a contagem sobe. Com OK, fica igual.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="21"> Marcar como concluída</label><a href="#aula-22">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-22"><summary><span>Aula 22</span><strong>Integridade de um arquivo próprio</strong></summary>
+<div class="lesson-body"><p>Um hash ajuda a comparar bytes. Mudar o conteúdo muda o resultado esperado. Para confiar na comparação, obtenha o hash de referência de uma fonte confiável.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-22">from hashlib import sha256
+
+original = b&quot;relatorio aprovado&quot;
+copia = b&quot;relatorio editado&quot;
+esperado = sha256(original).hexdigest()
+atual = sha256(copia).hexdigest()
+print(atual == esperado)</code></pre></figure>
+<h3>Leia o código</h3><p>O prefixo b cria bytes. sha256 calcula o hash. hexdigest devolve a representação como texto. == compara os dois.</p>
+<div class="practice"><h3>Pratique</h3><p>Troque copia para conter exatamente os mesmos bytes do original.</p><details><summary>Conferir o resultado</summary><p>A saída passa a ser True.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="22"> Marcar como concluída</label><a href="#aula-23">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-23"><summary><span>Aula 23</span><strong>Confirme uma página local com timeout</strong></summary>
+<div class="lesson-body"><p>Você pode verificar se um serviço seu responde. Timeout limita quanto tempo o programa fica esperando uma resposta nessa operação.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-23">from urllib.error import HTTPError, URLError
+from urllib.request import urlopen
+
+pagina = &quot;http://127.0.0.1:8000/&quot;
+try:
+    with urlopen(pagina, timeout=3) as resposta:
+        print(&quot;HTTP&quot;, resposta.status)
+except HTTPError as erro:
+    print(&quot;HTTP&quot;, erro.code)
+except URLError as erro:
+    print(&quot;Serviço indisponível:&quot;, erro.reason)</code></pre></figure>
+<h3>Leia o código</h3><p>Acesse somente a página que você ligou na bancada. Primeiro tratamos status HTTP de erro, depois falha de conexão. O bloco with fecha a resposta.</p><p class="notice">Abra a <a href="visual.html#pratica-kali">bancada local do curso</a> e ligue a página antes de executar esse exemplo.</p>
+<div class="practice"><h3>Pratique</h3><p>Compare o resultado com a página local ligada, em /nao-existe e desligada.</p><details><summary>Conferir o resultado</summary><p>Você espera HTTP 200, HTTP 404 e, por último, uma falha de conexão.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="23"> Marcar como concluída</label><a href="#aula-24">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-24"><summary><span>Aula 24</span><strong>Revise uma regra de autorização</strong></summary>
+<div class="lesson-body"><p>A regra precisa conferir quem está fazendo o pedido e se essa pessoa pode ver o recurso.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-24">def pode_ler(conta: str | None, dono: str) -&gt; bool:
+    return conta is not None and conta == dono
+
+print(pode_ler(&quot;Ana&quot;, &quot;Ana&quot;))
+print(pode_ler(&quot;Bruno&quot;, &quot;Ana&quot;))
+print(pode_ler(None, &quot;Ana&quot;))</code></pre></figure>
+<h3>Leia o código</h3><p>O tipo indica texto ou None. and exige as duas condições. Este código representa uma regra local de uma loja fictícia.</p>
+<div class="practice"><h3>Pratique</h3><p>Escreva os testes para dono, outra conta e visitante.</p><details><summary>Conferir o resultado</summary><p>Os resultados esperados são True, False e False.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="24"> Marcar como concluída</label><a href="#aula-25">Próxima aula →</a></footer>
+</div></details></section>
+<section class="block" id="etapa-7"><header><span class="label">Etapa 7</span><h2>Práticas de projeto</h2><p>Faça programas confiáveis, mensuráveis e fáceis de revisar.</p></header>
+<details class="lesson" id="aula-25"><summary><span>Aula 25</span><strong>Iteradores, geradores e dados grandes</strong></summary>
+<div class="lesson-body"><p>Um gerador entrega um item por vez. Isso ajuda quando você não precisa manter todos os resultados na memória.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-25">def falhas(linhas):
+    for linha in linhas:
+        if linha.startswith(&quot;ERRO &quot;):
+            yield linha
+
+exemplo = [&quot;OK login&quot;, &quot;ERRO login&quot;, &quot;ERRO logout&quot;]
+print(next(falhas(exemplo)))</code></pre></figure>
+<h3>Leia o código</h3><p>yield produz um valor e pausa a função. next pede o primeiro resultado ao gerador.</p>
+<div class="practice"><h3>Pratique</h3><p>Use list(falhas(exemplo)) para conferir todos os resultados neste exemplo pequeno.</p><details><summary>Conferir o resultado</summary><p>Você verá as duas linhas com prefixo ERRO.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="25"> Marcar como concluída</label><a href="#aula-26">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-26"><summary><span>Aula 26</span><strong>Interface de linha de comando</strong></summary>
+<div class="lesson-body"><p>Um programa pode receber entradas do terminal por argumentos. argparse ajuda a documentar o que ele aceita.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-26">import argparse
+
+parser = argparse.ArgumentParser(description=&quot;Repete uma mensagem de treino&quot;)
+parser.add_argument(&quot;--mensagem&quot;, default=&quot;Oi&quot;)
+args = parser.parse_args()
+print(args.mensagem)</code></pre></figure>
+<h3>Leia o código</h3><p>add_argument define a opção. default é o valor quando ela não foi enviada. parse_args lê o que veio pelo terminal.</p>
+<div class="practice"><h3>Pratique</h3><p>Salve como argumentos.py e rode com --mensagem &quot;Teste local&quot;. Depois rode com --help.</p><details><summary>Conferir o resultado</summary><p>A primeira execução mostra Teste local. --help exibe a ajuda.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="26"> Marcar como concluída</label><a href="#aula-27">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-27"><summary><span>Aula 27</span><strong>Medição e tarefas independentes</strong></summary>
+<div class="lesson-body"><p>Meça antes de mudar o código. Para várias esperas independentes, async pode organizar tarefas. Aqui todas as esperas são simuladas.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-27">import asyncio
+from time import perf_counter
+
+async def esperar():
+    await asyncio.sleep(0.1)
+
+async def main():
+    inicio = perf_counter()
+    await asyncio.gather(esperar(), esperar())
+    print(round(perf_counter() - inicio, 2))
+
+asyncio.run(main())</code></pre></figure>
+<h3>Leia o código</h3><p>async define uma função aguardável. await espera seu resultado. gather acompanha as duas esperas. perf_counter mede o tempo decorrido.</p>
+<div class="practice"><h3>Pratique</h3><p>Compare com duas linhas separadas de await esperar() dentro de main.</p><details><summary>Conferir o resultado</summary><p>Em geral, juntas levam perto de 0.1 s e em sequência perto de 0.2 s, com variações do ambiente.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="27"> Marcar como concluída</label><a href="#aula-28">Próxima aula →</a></footer>
+</div></details>
+<details class="lesson" id="aula-28"><summary><span>Aula 28</span><strong>Projeto final: relatório do seu laboratório</strong></summary>
+<div class="lesson-body"><p>Transforme uma tarefa em um programa que outra pessoa consiga executar e conferir. Comece com dados de exemplo e uma regra pequena.</p><figure class="snippet"><figcaption>Python</figcaption><pre><code id="codigo-28">def resumir(linhas: list[str]) -&gt; dict[str, int]:
+    falhas = sum(1 for linha in linhas if linha.startswith(&quot;ERRO &quot;))
+    return {&quot;total&quot;: len(linhas), &quot;falhas&quot;: falhas}
+
+registros = [&quot;OK login&quot;, &quot;ERRO login&quot;, &quot;OK logout&quot;]
+print(resumir(registros))</code></pre></figure>
+<h3>Leia o código</h3><p>A função recebe linhas, calcula falhas e devolve um dicionário. Separe análise, entrada e saída quando transformar isso em um programa maior.</p><p><a href="#entrega">Abrir o checklist e a solução do projeto</a></p>
+<div class="practice"><h3>Pratique</h3><p>Faça a versão final ler um arquivo local, testar lista vazia e registros misturados, e gerar JSON. Documente como executar e conferir o resultado.</p><details><summary>Conferir o resultado</summary><p>Para o exemplo, o total é 3 e as falhas são 1. Lista vazia retorna total 0 e falhas 0. Veja o checklist do projeto.</p></details></div>
+
+<footer><label><input type="checkbox" data-lesson="28"> Marcar como concluída</label><a href="#entrega">Ver o projeto →</a></footer>
+</div></details></section><section class="block reference" id="entrega"><header><span class="label">Projeto de conclusão</span><h2>Relatório de logs locais</h2><p>Seu programa lê um arquivo próprio, conta ocorrências de ERRO e entrega um resultado em JSON.</p></header>
+<ol><li>Crie o <code>treino-python.log</code> com três linhas de exemplo. Use <code>OK login</code>, <code>ERRO login</code> e <code>OK logout</code>.</li><li>Salve a solução e os testes em arquivos separados. Rode <code>python3 relatorio.py treino-python.log</code>.</li><li>Rode <code>python3 -m unittest -v test_relatorio.py</code>. Compare o que o teste esperava com a saída observada.</li><li>Tente rodar com um caminho inexistente. Registre como o programa informa a falha.</li></ol>
+<details><summary>Ver solução completa e testes</summary><figure class="snippet"><figcaption>relatorio.py</figcaption><pre><code id="codigo-projeto">import argparse
+import json
+from pathlib import Path
+
+
+def resumir(linhas: list[str]) -&gt; dict[str, int]:
+    falhas = sum(1 for linha in linhas if linha.startswith(&quot;ERRO &quot;))
+    return {&quot;total&quot;: len(linhas), &quot;falhas&quot;: falhas}
+
+
+def main() -&gt; int:
+    parser = argparse.ArgumentParser(description=&quot;Resume logs de treino.&quot;)
+    parser.add_argument(&quot;arquivo&quot;, type=Path)
+    args = parser.parse_args()
+
+    try:
+        linhas = args.arquivo.read_text(encoding=&quot;utf-8&quot;).splitlines()
+    except (OSError, UnicodeError) as erro:
+        parser.exit(1, f&quot;Não foi possível ler o arquivo: {erro}\n&quot;)
+
+    print(json.dumps(resumir(linhas), ensure_ascii=False))
+    return 0
+
+
+if __name__ == &quot;__main__&quot;:
+    raise SystemExit(main())</code></pre></figure><figure class="snippet"><figcaption>test_relatorio.py</figcaption><pre><code id="codigo-testes">import unittest
+
+from relatorio import resumir
+
+
+class TesteRelatorio(unittest.TestCase):
+    def test_lista_vazia(self):
+        self.assertEqual(resumir([]), {&quot;total&quot;: 0, &quot;falhas&quot;: 0})
+
+    def test_registros_mistos(self):
+        linhas = [&quot;OK login&quot;, &quot;ERRO login&quot;, &quot;OK logout&quot;]
+        self.assertEqual(resumir(linhas), {&quot;total&quot;: 3, &quot;falhas&quot;: 1})
+
+
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre></figure></details></section>
+<section class="block reference" id="depois"><header><span class="label">Depois do projeto</span><h2>Trilha seguinte</h2><p>Python vem primeiro. Use o projeto como ponto de revisão antes de avançar.</p></header>
+<ol><li><strong>DIRB e Nmap.</strong> Entenda a diferença entre caminho web e porta de serviço. Compare os recursos conhecidos de um ambiente próprio e confira quais portas esperadas estão abertas.</li><li><strong>Kali Linux.</strong> Organize a máquina de treino, os arquivos, os serviços locais e a configuração do laboratório.</li><li><strong>Burp Suite.</strong> Leia pedidos e respostas HTTP da sua aplicação local e aprenda a documentar as verificações.</li></ol><p><a href="visual.html#pratica">Consultar a prática do curso de segurança →</a></p></section><section class="block reference" id="referencia"><header><span class="label">Consulta</span><h2>Referência do Python</h2><p>Use quando surgir uma dúvida. Os exemplos do curso rodam em Python 3.10 ou superior. O índice abaixo segue a documentação do Python 3.14.</p></header>
+<details><summary>35 palavras reservadas e 4 palavras de contexto</summary><div class="table-scroll"><table><caption>Palavras reservadas</caption><tbody><tr><th scope="row"><code>False</code></th><td>Valor booleano falso</td></tr><tr><th scope="row"><code>None</code></th><td>Representa ausência de valor</td></tr><tr><th scope="row"><code>True</code></th><td>Valor booleano verdadeiro</td></tr><tr><th scope="row"><code>and</code></th><td>Exige as condições em conjunto e pode parar na primeira falsa</td></tr><tr><th scope="row"><code>as</code></th><td>Dá um nome local a um valor associado por outra instrução</td></tr><tr><th scope="row"><code>assert</code></th><td>Verifica uma condição de depuração</td></tr><tr><th scope="row"><code>async</code></th><td>Declara ou marca operações assíncronas</td></tr><tr><th scope="row"><code>await</code></th><td>Aguarda um objeto aguardável dentro de código assíncrono</td></tr><tr><th scope="row"><code>break</code></th><td>Interrompe o laço atual</td></tr><tr><th scope="row"><code>class</code></th><td>Define uma classe</td></tr><tr><th scope="row"><code>continue</code></th><td>Passa para a próxima repetição do laço</td></tr><tr><th scope="row"><code>def</code></th><td>Define uma função</td></tr><tr><th scope="row"><code>del</code></th><td>Remove uma referência, item ou atributo conforme o alvo</td></tr><tr><th scope="row"><code>elif</code></th><td>Testa outra condição após a anterior falhar</td></tr><tr><th scope="row"><code>else</code></th><td>Define o caminho alternativo em estruturas compatíveis</td></tr><tr><th scope="row"><code>except</code></th><td>Trata exceções selecionadas</td></tr><tr><th scope="row"><code>finally</code></th><td>Define uma etapa que roda ao sair do bloco try</td></tr><tr><th scope="row"><code>for</code></th><td>Percorre itens</td></tr><tr><th scope="row"><code>from</code></th><td>Seleciona a origem de um import ou participa de yield from e raise from</td></tr><tr><th scope="row"><code>global</code></th><td>Associa nomes atribuídos ao escopo global do módulo</td></tr><tr><th scope="row"><code>if</code></th><td>Testa uma condição</td></tr><tr><th scope="row"><code>import</code></th><td>Traz módulos e nomes para o programa</td></tr><tr><th scope="row"><code>in</code></th><td>Testa pertencimento ou separa alvo e coleção em um for</td></tr><tr><th scope="row"><code>is</code></th><td>Compara se duas referências apontam para o mesmo objeto</td></tr><tr><th scope="row"><code>lambda</code></th><td>Cria uma função curta baseada em uma expressão</td></tr><tr><th scope="row"><code>nonlocal</code></th><td>Usa a referência de uma função envolvente</td></tr><tr><th scope="row"><code>not</code></th><td>Inverte a verdade lógica de um valor</td></tr><tr><th scope="row"><code>or</code></th><td>Usa a segunda alternativa quando a primeira é falsa para a lógica</td></tr><tr><th scope="row"><code>pass</code></th><td>Deixa um bloco vazio de forma válida</td></tr><tr><th scope="row"><code>raise</code></th><td>Levanta ou relança uma exceção</td></tr><tr><th scope="row"><code>return</code></th><td>Sai da função e pode devolver um valor</td></tr><tr><th scope="row"><code>try</code></th><td>Executa um bloco com tratamento ou etapa final</td></tr><tr><th scope="row"><code>while</code></th><td>Repete enquanto a condição for verdadeira</td></tr><tr><th scope="row"><code>with</code></th><td>Gerencia um contexto, como a abertura de um arquivo</td></tr><tr><th scope="row"><code>yield</code></th><td>Produz um valor e pausa a execução de um gerador</td></tr></tbody></table></div><p><code>match</code> inicia uma comparação de padrões, <code>case</code> descreve um padrão, <code>_</code> funciona como curinga em padrões e <code>type</code> pode declarar um alias de tipo a partir do Python 3.12. Fora desses contextos, podem aparecer como nomes.</p></details>
+<details><summary>71 funções e tipos embutidos</summary><div class="table-scroll"><table><caption>Recursos disponíveis sem importação</caption><tbody><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#abs" target="_blank" rel="noopener noreferrer">abs</a></code></th><td>Magnitude ou valor absoluto de um número</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#aiter" target="_blank" rel="noopener noreferrer">aiter</a></code></th><td>Obtém um iterador assíncrono</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#all" target="_blank" rel="noopener noreferrer">all</a></code></th><td>Confere se todos os itens são verdadeiros</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#anext" target="_blank" rel="noopener noreferrer">anext</a></code></th><td>Obtém o próximo item de um iterador assíncrono ao aguardar</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#any" target="_blank" rel="noopener noreferrer">any</a></code></th><td>Confere se algum item é verdadeiro</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#ascii" target="_blank" rel="noopener noreferrer">ascii</a></code></th><td>Gera uma representação com escapes para caracteres não ASCII</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#bin" target="_blank" rel="noopener noreferrer">bin</a></code></th><td>Mostra um inteiro em binário como texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#bool" target="_blank" rel="noopener noreferrer">bool</a></code></th><td>Converte um valor em True ou False</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#breakpoint" target="_blank" rel="noopener noreferrer">breakpoint</a></code></th><td>Entra no depurador pela configuração padrão ou personalizada</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#bytearray" target="_blank" rel="noopener noreferrer">bytearray</a></code></th><td>Cria uma sequência de bytes que pode mudar</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#bytes" target="_blank" rel="noopener noreferrer">bytes</a></code></th><td>Cria uma sequência de bytes imutável</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#callable" target="_blank" rel="noopener noreferrer">callable</a></code></th><td>Indica se um objeto pode ser chamado</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#chr" target="_blank" rel="noopener noreferrer">chr</a></code></th><td>Converte um número Unicode no caractere correspondente</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#classmethod" target="_blank" rel="noopener noreferrer">classmethod</a></code></th><td>Cria um método que recebe a classe como primeiro argumento</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#compile" target="_blank" rel="noopener noreferrer">compile</a></code></th><td>Compila código-fonte em um objeto de código ou árvore sintática</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#complex" target="_blank" rel="noopener noreferrer">complex</a></code></th><td>Cria um número complexo</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#delattr" target="_blank" rel="noopener noreferrer">delattr</a></code></th><td>Remove um atributo pelo nome</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#dict" target="_blank" rel="noopener noreferrer">dict</a></code></th><td>Cria um dicionário</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#dir" target="_blank" rel="noopener noreferrer">dir</a></code></th><td>Lista nomes relevantes em um objeto ou escopo</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#divmod" target="_blank" rel="noopener noreferrer">divmod</a></code></th><td>Devolve quociente e resto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#enumerate" target="_blank" rel="noopener noreferrer">enumerate</a></code></th><td>Percorre itens com um contador</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#eval" target="_blank" rel="noopener noreferrer">eval</a></code></th><td>Avalia uma expressão Python</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#exec" target="_blank" rel="noopener noreferrer">exec</a></code></th><td>Executa instruções Python</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#filter" target="_blank" rel="noopener noreferrer">filter</a></code></th><td>Produz itens aceitos por uma condição</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#float" target="_blank" rel="noopener noreferrer">float</a></code></th><td>Cria um número de ponto flutuante</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#format" target="_blank" rel="noopener noreferrer">format</a></code></th><td>Formata um valor em texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#frozenset" target="_blank" rel="noopener noreferrer">frozenset</a></code></th><td>Cria um conjunto imutável</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#getattr" target="_blank" rel="noopener noreferrer">getattr</a></code></th><td>Lê um atributo usando seu nome</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#globals" target="_blank" rel="noopener noreferrer">globals</a></code></th><td>Devolve o dicionário do espaço global atual</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#hasattr" target="_blank" rel="noopener noreferrer">hasattr</a></code></th><td>Verifica se existe um atributo</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#hash" target="_blank" rel="noopener noreferrer">hash</a></code></th><td>Devolve um valor hash de um objeto que aceita hashing</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#help" target="_blank" rel="noopener noreferrer">help</a></code></th><td>Abre a ajuda interativa</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#hex" target="_blank" rel="noopener noreferrer">hex</a></code></th><td>Mostra um inteiro em hexadecimal como texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#id" target="_blank" rel="noopener noreferrer">id</a></code></th><td>Devolve a identidade de um objeto enquanto ele existe</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#input" target="_blank" rel="noopener noreferrer">input</a></code></th><td>Lê uma linha digitada e devolve texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#int" target="_blank" rel="noopener noreferrer">int</a></code></th><td>Cria um inteiro</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#isinstance" target="_blank" rel="noopener noreferrer">isinstance</a></code></th><td>Confere se um objeto pertence a um tipo ou classe compatível</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#issubclass" target="_blank" rel="noopener noreferrer">issubclass</a></code></th><td>Confere se uma classe é subclasse de outra</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#iter" target="_blank" rel="noopener noreferrer">iter</a></code></th><td>Obtém um iterador</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#len" target="_blank" rel="noopener noreferrer">len</a></code></th><td>Conta o tamanho de uma coleção, sequência ou objeto compatível</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#list" target="_blank" rel="noopener noreferrer">list</a></code></th><td>Cria uma lista</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#locals" target="_blank" rel="noopener noreferrer">locals</a></code></th><td>Mostra os nomes e valores do escopo local</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#map" target="_blank" rel="noopener noreferrer">map</a></code></th><td>Aplica uma função aos itens durante a iteração</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#max" target="_blank" rel="noopener noreferrer">max</a></code></th><td>Obtém o maior valor</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#memoryview" target="_blank" rel="noopener noreferrer">memoryview</a></code></th><td>Cria uma visão sobre dados em memória</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#min" target="_blank" rel="noopener noreferrer">min</a></code></th><td>Obtém o menor valor</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#next" target="_blank" rel="noopener noreferrer">next</a></code></th><td>Obtém o próximo item de um iterador</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#object" target="_blank" rel="noopener noreferrer">object</a></code></th><td>Cria uma instância da classe base object</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#oct" target="_blank" rel="noopener noreferrer">oct</a></code></th><td>Mostra um inteiro em octal como texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#open" target="_blank" rel="noopener noreferrer">open</a></code></th><td>Abre um arquivo</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#ord" target="_blank" rel="noopener noreferrer">ord</a></code></th><td>Devolve o número Unicode de um caractere</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#pow" target="_blank" rel="noopener noreferrer">pow</a></code></th><td>Calcula potência com suporte a módulo na forma de três argumentos</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#print" target="_blank" rel="noopener noreferrer">print</a></code></th><td>Mostra valores como texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#property" target="_blank" rel="noopener noreferrer">property</a></code></th><td>Cria um atributo acessado por métodos</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#range" target="_blank" rel="noopener noreferrer">range</a></code></th><td>Representa uma sequência de inteiros com início, fim e passo</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#repr" target="_blank" rel="noopener noreferrer">repr</a></code></th><td>Devolve a representação de um valor para inspeção</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#reversed" target="_blank" rel="noopener noreferrer">reversed</a></code></th><td>Cria um iterador em ordem inversa quando disponível</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#round" target="_blank" rel="noopener noreferrer">round</a></code></th><td>Arredonda um número</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#set" target="_blank" rel="noopener noreferrer">set</a></code></th><td>Cria um conjunto de itens distintos</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#setattr" target="_blank" rel="noopener noreferrer">setattr</a></code></th><td>Atribui um valor a um atributo por nome</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#slice" target="_blank" rel="noopener noreferrer">slice</a></code></th><td>Descreve um intervalo para selecionar partes de uma sequência</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#sorted" target="_blank" rel="noopener noreferrer">sorted</a></code></th><td>Cria uma lista ordenada</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#staticmethod" target="_blank" rel="noopener noreferrer">staticmethod</a></code></th><td>Cria um método sem classe ou instância recebida automaticamente</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#str" target="_blank" rel="noopener noreferrer">str</a></code></th><td>Cria ou converte um valor para texto</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#sum" target="_blank" rel="noopener noreferrer">sum</a></code></th><td>Soma os valores de uma coleção ou iteração</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#super" target="_blank" rel="noopener noreferrer">super</a></code></th><td>Acessa métodos de acordo com a ordem de resolução das classes</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#tuple" target="_blank" rel="noopener noreferrer">tuple</a></code></th><td>Cria uma tupla</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#type" target="_blank" rel="noopener noreferrer">type</a></code></th><td>Informa o tipo ou cria uma classe na forma de três argumentos</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#vars" target="_blank" rel="noopener noreferrer">vars</a></code></th><td>Mostra atributos ou nomes de um escopo conforme a chamada</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#zip" target="_blank" rel="noopener noreferrer">zip</a></code></th><td>Combina itens correspondentes de várias sequências</td></tr><tr><th scope="row"><code><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html#__import__" target="_blank" rel="noopener noreferrer">__import__</a></code></th><td>Função usada pelo mecanismo de importação</td></tr></tbody></table></div><p>Para guardar e ler dados JSON, use <code>json.loads</code>. <code>eval</code> e <code>exec</code> interpretam código e têm outro propósito.</p></details>
+<details><summary>Operadores e sinais por função</summary><div class="table-scroll"><table><caption>Grupos de símbolos usados no código</caption><tbody><tr><th scope="row"><code>=, :=, +=, -=, *=, /=, //=, %=, **=, &amp;=, |=, ^=, &lt;&lt;=, &gt;&gt;=, @=</code></th><td>Atribuição, expressão de atribuição e atualização usando uma operação.</td></tr><tr><th scope="row"><code>+, -, *, /, //, %, **, @</code></th><td>Aritmética e multiplicação de matrizes em tipos que a suportam.</td></tr><tr><th scope="row"><code>==, !=, &lt;, &lt;=, &gt;, &gt;=, is, is not, in, not in</code></th><td>Compare valores, identidade ou pertencimento.</td></tr><tr><th scope="row"><code>and, or, not</code></th><td>Combine ou negue condições.</td></tr><tr><th scope="row"><code>&amp;, |, ^, ~, &lt;&lt;, &gt;&gt;</code></th><td>Operações bit a bit em inteiros. Alguns outros tipos dão sentidos próprios.</td></tr><tr><th scope="row"><code>( ), [ ], { }, ., ,, :, ;, -&gt;, ..., @</code></th><td>Chamada, agrupamento, coleção, seleção, atributo, separação, bloco, anotação, reticências e decoradores, de acordo com o contexto.</td></tr><tr><th scope="row"><code>#, aspas, barra invertida, recuo</code></th><td>Comentário, literal de texto, escapes ou continuação e delimitação de bloco.</td></tr></tbody></table></div></details>
+<details open><summary>Documentação oficial em português</summary><ul><li><a href="https://docs.python.org/pt-br/3.14/tutorial/" target="_blank" rel="noopener noreferrer">Tutorial do Python</a></li><li><a href="https://docs.python.org/pt-br/3.14/reference/" target="_blank" rel="noopener noreferrer">Referência da linguagem</a></li><li><a href="https://docs.python.org/pt-br/3.14/builtins/functions.html" target="_blank" rel="noopener noreferrer">Funções e tipos embutidos</a></li><li><a href="https://docs.python.org/pt-br/3.14/library/" target="_blank" rel="noopener noreferrer">Índice da biblioteca padrão</a></li></ul></details></section>
+</main>
+<script>
+const key = "python-ciberseguranca-modulo-1";
+const boxes = [...document.querySelectorAll("[data-lesson]")];
+let done = new Set();
+try { done = new Set(JSON.parse(localStorage.getItem(key) || "[]")); } catch {}
+const bar = document.querySelector("progress");
+const label = document.getElementById("course-percent");
+function showProgress() {
+    const count = boxes.filter(box => box.checked).length;
+    bar.value = count;
+    label.textContent = count + " de " + boxes.length + " aulas concluídas";
+}
+for (const box of boxes) {
+    box.checked = done.has(box.dataset.lesson);
+    box.addEventListener("change", () => {
+        if (box.checked) done.add(box.dataset.lesson);
+        else done.delete(box.dataset.lesson);
+        try { localStorage.setItem(key, JSON.stringify([...done])); } catch {}
+        showProgress();
+    });
+}
+function openLinkedLesson() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target instanceof HTMLDetailsElement) target.open = true;
+}
+window.addEventListener("hashchange", openLinkedLesson);
+openLinkedLesson();
+showProgress();
+document.getElementById("first-demo").addEventListener("submit", event => {
+    event.preventDefault();
+    const value = document.getElementById("message").value;
+    const result = document.getElementById("demo-output");
+    result.textContent = value.includes('"') || value.includes("\\") ? "Tente um texto sem aspas internas ou barras invertidas neste exercício." : value || "Resultado vazio.";
+});
+</script></body></html>
